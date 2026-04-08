@@ -1,0 +1,20 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @restaurant %>
+
+<div>
+  <%= link_to "Back to restaurants", restaurants_path %>
+
+</div>
+
+<div>
+<h2>Reviews</h2>
+  <%= link_to "Add a review", new_restaurant_review_path(@restaurant), class: "btn btn-primary" %>
+
+  <ul>
+    <% @restaurant.reviews.each do |review|  %>
+    <li>
+       <%= review.rating %>/5 - <%= review.content %>
+    <% end %>
+  </ul>
+</div>
